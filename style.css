@@ -1,0 +1,34 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#0e1621;color:#fff}
+.screen{max-width:480px;margin:0 auto;min-height:100vh;background:#0e1621}
+.hidden{display:none!important}
+.login-box{padding:30px 20px;text-align:center}
+.login-box h1{font-size:32px;margin-bottom:8px}
+.sub{color:#8a9ba8;font-size:14px;margin-bottom:25px;line-height:1.5}
+input{width:100%;padding:14px;margin:8px 0;background:#17212b;border:none;border-radius:12px;color:#fff;font-size:15px;outline:none}
+input:focus{outline:1px solid #2AABEE}
+button{width:100%;padding:14px;background:#2AABEE;border:none;border-radius:12px;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+.error{color:#ff5c5c;font-size:13px;margin-top:10px}
+.hint{color:#5a6b78;font-size:12px;margin-top:20px;line-height:1.5}
+.header{display:flex;justify-content:space-between;align-items:center;padding:15px;background:#17212b;position:sticky;top:0;z-index:10}
+.header span{font-weight:bold;font-size:17px}
+.small-btn{width:auto;padding:8px 14px;font-size:13px;background:#242f3d}
+.search-box{padding:10px}
+.search-box input{margin:0}
+.chat-list{padding:0 10px 20px}
+.chat-item{display:flex;align-items:center;gap:12px;padding:13px;background:#17212b;border-radius:12px;margin-bottom:8px;cursor:pointer}
+.chat-item:active{background:#242f3d}
+.avatar{width:44px;height:44px;border-radius:50%;background:#2AABEE;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;flex-shrink:0}
+.chat-info{overflow:hidden}
+.chat-name{font-weight:bold;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-last{color:#8a9ba8;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.loading{text-align:center;color:#8a9ba8;padding:30px}
+.messages{padding:15px;display:flex;flex-direction:column;gap:10px;min-height:70vh}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.4;word-break:break-word}
+.msg.me{background:#2b5278;align-self:flex-end}
+.msg.other{background:#182533;align-self:flex-start}
+.msg-time{font-size:11px;color:#8a9ba8;margin-top:4px;text-align:right}
+.send-box{display:flex;gap:8px;padding:12px;background:#17212b;position:sticky;bottom:0}
+.send-box input{margin:0;flex:1}
+.send-box button{width:55px;padding:12px}
