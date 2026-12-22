@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My TG</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="screen">
+  <div class="login-box">
+    <h1>🔐 My TG</h1>
+    <p class="sub">Apna account, apna client.<br>Session sirf tere browser me rehta hai.</p>
+    <input id="apiId" type="number" placeholder="API ID - my.telegram.org se">
+    <input id="apiHash" placeholder="API HASH">
+    <input id="sessionStr" placeholder="Session String paste kar">
+    <button id="loginBtn" onclick="login()">LOGIN →</button>
+    <p id="loginError" class="error"></p>
+    <p class="hint">API ID / HASH ke liye: my.telegram.org → API development tools</p>
+  </div>
+</div>
+
+<!-- CHAT LIST SCREEN -->
+<div id="chatScreen" class="screen hidden">
+  <div class="header">
+    <span id="myName">My TG</span>
+    <button class="small-btn" onclick="logout()">Logout</button>
+  </div>
+  <div class="search-box">
+    <input id="searchInput" placeholder="🔍 Search chat..." oninput="filterChats()">
+  </div>
+  <div id="chatList" class="chat-list">
+    <p class="loading">⏳ Chats load ho rahi hai...</p>
+  </div>
+</div>
+
+<!-- CHAT OPEN SCREEN -->
+<div id="openChatScreen" class="screen hidden">
+  <div class="header">
+    <button class="small-btn" onclick="backToList()">← Back</button>
+    <span id="openChatName">Chat</span>
+  </div>
+  <div id="messages" class="messages"></div>
+  <div class="send-box">
+    <input id="msgInput" placeholder="Message likh..." onkeydown="if(event.key==='Enter') sendMsg()">
+    <button onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
