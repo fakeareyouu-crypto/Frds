@@ -1,17 +1,28 @@
-// GramJS via CDN load hoga
+// My TG - Fixed Version - ESM GramJS
 let client = null;
 let allDialogs = [];
 let currentDialog = null;
 
+// GramJS ko ESM se load karo - 3 CDN try karega
 async function loadGramJS(){
-  if(window.Telegram) return window.Telegram;
-  return new Promise((resolve, reject)=>{
-    const s = document.createElement('script');
-    s.src = "https://cdn.jsdelivr.net/npm/telegram@2.22.2/dist/telegram.min.js";
-    s.onload = ()=> resolve(window.Telegram);
-    s.onerror = ()=> reject(new Error("GramJS load nahi hua, net check kar"));
-    document.head.appendChild(s);
-  });
+  const urls = [
+    "https://cdn.jsdelivr.net/npm/telegram@2.26.5/+esm",
+    "https://esm.sh/telegram@2.26.5",
+    "https://unpkg.com/telegram@2.26.5/+esm"
+  ];
+  let lastErr = null;
+  for(const url of urls){
+    try{
+      const mod = await import(/* @vite-ignore */ url);
+      if(mod.TelegramClient) return mod;
+      if(mod.default && mod.default.TelegramClient) return mod.default;
+      return mod;
+    }catch(e){
+      lastErr = e;
+      console.log("CDN fail:", url);
+    }
+  }
+  throw new Error("GramJS load nahi hua - Net / AdBlock check kar. Error: " + lastErr);
 }
 
 async function login(){
@@ -30,10 +41,9 @@ async function login(){
 
   try{
     const Telegram = await loadGramJS();
-    const { TelegramClient } = Telegram;
-    const { StringSession } = Telegram.sessions;
+    const TelegramClient = Telegram.TelegramClient;
+    const StringSession = Telegram.sessions.StringSession;
 
-    // Save karo taaki dobara login na mangna pade
     localStorage.setItem('tg_api_id', apiId);
     localStorage.setItem('tg_api_hash', apiHash);
     localStorage.setItem('tg_session', sessionStr);
@@ -86,12 +96,13 @@ function filterChats(){
 }
 
 async function openChat(index){
-  currentDialog = allDialogs[index];
-  // Filter ke baad index galat ho sakta hai, isliye name se dhoondho
-  if(document.getElementById('searchInput').value){
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    currentDialog = allDialogs.filter(d => (d.name||d.title||"").toLowerCase().includes(q))[index];
+  // Search chal raha hai toh filtered list se lo
+  let listToUse = allDialogs;
+  const q = document.getElementById('searchInput').value;
+  if(q){
+    listToUse = allDialogs.filter(d => (d.name||d.title||"").toLowerCase().includes(q.toLowerCase()));
   }
+  currentDialog = listToUse[index];
   const name = currentDialog.name || currentDialog.title || "Chat";
   document.getElementById('openChatName').innerText = name;
   document.getElementById('chatScreen').classList.add('hidden');
@@ -141,10 +152,18 @@ function logout(){
   }
 }
 
-function escapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+// IMPORTANT: Module me function global nahi hote, isliye window pe daalo
+window.login = login;
+window.logout = logout;
+window.filterChats = filterChats;
+window.openChat = openChat;
+window.sendMsg = sendMsg;
+window.backToList = backToList;
 
 // Auto-login agar pehle se saved hai
-window.onload = ()=>{
+window.addEventListener('load', ()=>{
   const savedApiId = localStorage.getItem('tg_api_id');
   const savedHash = localStorage.getItem('tg_api_hash');
   const savedSession = localStorage.getItem('tg_session');
@@ -154,4 +173,4 @@ window.onload = ()=>{
     document.getElementById('sessionStr').value = savedSession;
     login();
   }
-};
+});
